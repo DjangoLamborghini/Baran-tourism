@@ -1,0 +1,591 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-11-08 12:51+0300\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+#: .\backend\settings.py:156
+msgid "English"
+msgstr ""
+
+#: .\backend\settings.py:157
+msgid "Arabic"
+msgstr ""
+
+#: .\backend\settings.py:158
+msgid "Kurdish"
+msgstr ""
+
+#: .\templates\base.html:8
+msgid "Baran Tourism | Luxury Travel Experiences"
+msgstr ""
+
+#: .\templates\base.html:59 .\templates\base.html:121
+#: .\templates\bus_detail.html:6 .\templates\destination_detail.html:7
+#: .\templates\hotel_detail.html:6 .\templates\index.html:16
+#: .\templates\offer_detail.html:7 .\templates\service_detail.html:7
+#: .\templates\ticket_detail.html:6 .\templates\visa_detail.html:6
+msgid "Baran Tourism"
+msgstr ""
+
+#: .\templates\base.html:64
+msgid "Home"
+msgstr "الرئيسية"
+
+#: .\templates\base.html:65 .\templates\base.html:93 .\templates\base.html:146
+#: .\templates\index.html:28 .\templates\index.html:56
+msgid "Destinations"
+msgstr "الوجهات"
+
+#: .\templates\base.html:66 .\templates\base.html:94 .\templates\index.html:40
+#: .\templates\index.html:99
+msgid "Offers"
+msgstr "العروض"
+
+#: .\templates\base.html:67 .\templates\base.html:95 .\templates\base.html:147
+#: .\templates\index.html:34 .\templates\index.html:149
+msgid "Tickets"
+msgstr "التذاكر"
+
+#: .\templates\base.html:68 .\templates\base.html:96 .\templates\index.html:192
+msgid "Services"
+msgstr "الخدمات"
+
+#: .\templates\base.html:69 .\templates\base.html:97 .\templates\index.html:46
+#: .\templates\index.html:228 .\templates\visa_list.html:12
+msgid "Visas"
+msgstr "التأشيرات"
+
+#: .\templates\base.html:70 .\templates\base.html:98 .\templates\base.html:151
+#: .\templates\hotel_list.html:12 .\templates\index.html:267
+msgid "Hotels"
+msgstr "الفنادق"
+
+#: .\templates\base.html:71 .\templates\base.html:99
+msgid "Bus Tours"
+msgstr "رحلات الحافلات"
+
+#: .\templates\base.html:124
+msgid ""
+"Luxury travel experiences with personalized service, exclusive deals, and "
+"unforgettable destinations worldwide."
+msgstr "تجارب سفر فاخرة بخدمات مخصصة، وعروض حصرية، ووجهات لا تُنسى حول العالم."
+
+#: .\templates\base.html:144
+msgid "Quick Links"
+msgstr "روابط سريعة"
+
+#: .\templates\base.html:148
+msgid "Special Offers"
+msgstr "عروض خاصة"
+
+#: .\templates\base.html:149
+msgid "Our Services"
+msgstr "خدماتنا"
+
+#: .\templates\base.html:150
+msgid "Visa Services"
+msgstr "خدمات التأشيرات"
+
+#: .\templates\base.html:157
+msgid "Contact Info"
+msgstr "معلومات الاتصال"
+
+#: .\templates\base.html:161
+msgid "123 Travel Street, Erbil, Kurdistan"
+msgstr "١٢٣ شارع السفر، أربيل، كوردستان"
+
+#: .\templates\base.html:173
+msgid "Mon - Sat: 9:00 AM - 7:00 PM"
+msgstr "الاثنين - السبت: ٩:٠٠ صباحًا - ٧:٠٠ مساءً"
+
+#: .\templates\base.html:180
+msgid "Newsletter"
+msgstr "النشرة البريدية"
+
+#: .\templates\base.html:181
+msgid "Subscribe to receive exclusive travel deals and updates."
+msgstr "اشترك لتصلك أحدث العروض الحصرية وتحديثات السفر."
+
+#: .\templates\base.html:184
+msgid "Your email address"
+msgstr "بريدك الإلكتروني"
+
+#: .\templates\base.html:186
+msgid "Subscribe"
+msgstr "اشترك"
+
+#: .\templates\base.html:193
+msgid "Baran Tourism. All rights reserved."
+msgstr "شركة باران للسياحة. جميع الحقوق محفوظة."
+
+#: .\templates\base.html:193
+msgid "Privacy Policy"
+msgstr "سياسة الخصوصية"
+
+#: .\templates\base.html:193
+msgid "Terms of Service"
+msgstr "شروط الخدمة"
+
+#: .\templates\bus_detail.html:28
+msgid "Destination"
+msgstr "الوجهة"
+
+#: .\templates\bus_detail.html:39
+msgid "Departure"
+msgstr "المغادرة"
+
+#: .\templates\bus_detail.html:51
+msgid "Return Date"
+msgstr "تاريخ العودة"
+
+#: .\templates\bus_detail.html:63
+msgid "Cost"
+msgstr "التكلفة"
+
+#: .\templates\bus_detail.html:74
+msgid "Back to Bus Tours"
+msgstr "العودة إلى رحلات الحافلات"
+
+#: .\templates\bus_detail.html:80 .\templates\destination_detail.html:82
+#: .\templates\hotel_detail.html:45 .\templates\ticket_detail.html:86
+msgid "Book via WhatsApp"
+msgstr "احجز عبر واتساب"
+
+#: .\templates\bus_list.html:6
+msgid "Tour Buses | Baran Tourism"
+msgstr "رحلات الحافلات | باران للسياحة"
+
+#: .\templates\bus_list.html:12 .\templates\index.html:304
+msgid "Tour"
+msgstr "رحلة"
+
+#: .\templates\bus_list.html:12 .\templates\index.html:304
+msgid "Buses"
+msgstr "حافلات"
+
+#: .\templates\bus_list.html:28 .\templates\index.html:320
+msgid "Destination:"
+msgstr "الوجهة:"
+
+#: .\templates\bus_list.html:29 .\templates\index.html:321
+msgid "Departure:"
+msgstr "المغادرة:"
+
+#: .\templates\bus_list.html:30 .\templates\index.html:322
+msgid "Return:"
+msgstr "العودة:"
+
+#: .\templates\bus_list.html:35 .\templates\hotel_list.html:31
+#: .\templates\index.html:81 .\templates\index.html:131
+#: .\templates\index.html:174 .\templates\index.html:210
+#: .\templates\index.html:249 .\templates\index.html:286
+#: .\templates\index.html:327 .\templates\visa_list.html:33
+msgid "View Details"
+msgstr "عرض التفاصيل"
+
+#: .\templates\bus_list.html:42 .\templates\index.html:334
+msgid "No buses available."
+msgstr "لا توجد حافلات متاحة."
+
+#: .\templates\destination_detail.html:41 .\templates\offer_detail.html:41
+#: .\templates\ticket_detail.html:34
+msgid "Airline Partner"
+msgstr "شريك الطيران"
+
+#: .\templates\destination_detail.html:61
+msgid "Best Time to Visit"
+msgstr "أفضل وقت للزيارة"
+
+#: .\templates\destination_detail.html:66
+msgid "Weather"
+msgstr "الطقس"
+
+#: .\templates\destination_detail.html:67
+msgid "Perfect"
+msgstr "مثالي"
+
+#: .\templates\destination_detail.html:76
+msgid "Back to Destinations"
+msgstr "العودة إلى الوجهات"
+
+#: .\templates\destination_detail.html:90
+msgid "Destination Highlights"
+msgstr "أبرز معالم الوجهة"
+
+#: .\templates\destination_detail.html:94
+msgid "Local Cuisine"
+msgstr "المأكولات المحلية"
+
+#: .\templates\destination_detail.html:95
+msgid ""
+"Experience authentic local dishes and culinary traditions unique to this "
+"destination."
+msgstr "استمتع بالمأكولات المحلية الأصيلة والتقاليد الطهوية الفريدة لهذه الوجهة."
+
+#: .\templates\destination_detail.html:100
+msgid "Cultural Heritage"
+msgstr "التراث الثقافي"
+
+#: .\templates\destination_detail.html:101
+msgid ""
+"Explore historical sites and immerse yourself in rich cultural experiences."
+msgstr "استكشف المواقع التاريخية وانغمس في تجارب ثقافية غنية."
+
+#: .\templates\destination_detail.html:106
+msgid "Photo Opportunities"
+msgstr "فرص التصوير"
+
+#: .\templates\destination_detail.html:107
+msgid ""
+"Capture stunning moments at picturesque locations throughout your journey."
+msgstr "التقط لحظات مذهلة في مواقع خلابة طوال رحلتك."
+
+#: .\templates\destination_detail.html:112
+msgid "Adventure Activities"
+msgstr "أنشطة المغامرات"
+
+#: .\templates\destination_detail.html:113
+msgid ""
+"Engage in exciting outdoor activities and create unforgettable memories."
+msgstr "شارك في أنشطة خارجية مشوقة واصنع ذكريات لا تُنسى."
+
+#: .\templates\hotel_detail.html:31
+msgid "Room Types"
+msgstr "أنواع الغرف"
+
+#: .\templates\hotel_detail.html:39
+msgid "Back to Hotels"
+msgstr "العودة إلى الفنادق"
+
+#: .\templates\hotel_list.html:6
+msgid "Featured Hotels | Baran Tourism"
+msgstr "فنادق مميزة | باران للسياحة"
+
+#: .\templates\hotel_list.html:12 .\templates\index.html:267
+msgid "Featured"
+msgstr "مميز"
+
+#: .\templates\hotel_list.html:29 .\templates\index.html:284
+msgid "Room Types:"
+msgstr "أنواع الغرف:"
+
+#: .\templates\hotel_list.html:38 .\templates\index.html:293
+msgid "No hotels available."
+msgstr "لا توجد فنادق متاحة."
+
+#: .\templates\index.html:6
+msgid "Home | Baran Tourism"
+msgstr "الرئيسية | باران للسياحة"
+
+#: .\templates\index.html:16
+msgid "Discover The World With"
+msgstr "اكتشف العالم مع"
+
+#: .\templates\index.html:19
+msgid "Experience luxury, culture, and unforgettable adventures."
+msgstr "اختبر الفخامة والثقافة والمغامرات التي لا تُنسى."
+
+#: .\templates\index.html:56
+msgid "Top"
+msgstr "الأفضل"
+
+#: .\templates\index.html:77 .\templates\index.html:127
+#: .\templates\index.html:167
+msgid "Airline Partner:"
+msgstr "شريك الطيران:"
+
+#: .\templates\index.html:88
+msgid "No destinations available."
+msgstr "لا توجد وجهات متاحة."
+
+#: .\templates\index.html:99
+msgid "Exclusive"
+msgstr "حصري"
+
+#: .\templates\index.html:138
+msgid "No offers available."
+msgstr "لا توجد عروض متاحة."
+
+#: .\templates\index.html:149 .\templates\index.html:228
+#: .\templates\visa_list.html:12
+msgid "Available"
+msgstr "متاح"
+
+#: .\templates\index.html:181
+msgid "No tickets available."
+msgstr "لا توجد تذاكر متاحة."
+
+#: .\templates\index.html:192
+msgid "Our"
+msgstr "خدماتنا"
+
+#: .\templates\index.html:217
+msgid "No services available."
+msgstr "لا توجد خدمات متاحة."
+
+#: .\templates\index.html:256 .\templates\visa_list.html:40
+msgid "No visas available."
+msgstr "لا توجد تأشيرات متاحة."
+
+#: .\templates\offer_detail.html:18 .\templates\offer_detail.html:24
+msgid "Special Offer"
+msgstr "عرض خاص"
+
+#: .\templates\offer_detail.html:51
+msgid "special price"
+msgstr "سعر خاص"
+
+#: .\templates\offer_detail.html:53
+msgid "Exclusive Offer"
+msgstr "عرض حصري"
+
+#: .\templates\offer_detail.html:54
+msgid "limited time"
+msgstr "لفترة محدودة"
+
+#: .\templates\offer_detail.html:71
+msgid "Offer Valid Until"
+msgstr "العرض ساري حتى"
+
+#: .\templates\offer_detail.html:76
+msgid "Time Remaining"
+msgstr "الوقت المتبقي"
+
+#: .\templates\offer_detail.html:77
+msgid "Limited Time"
+msgstr "لفترة محدودة"
+
+#: .\templates\offer_detail.html:86
+msgid "Back to Offers"
+msgstr "العودة إلى العروض"
+
+#: .\templates\offer_detail.html:92
+msgid "Grab Offer"
+msgstr "احصل على العرض"
+
+#: .\templates\offer_detail.html:100
+msgid "Terms & Conditions"
+msgstr "الشروط والأحكام"
+
+#: .\templates\offer_detail.html:104
+msgid ""
+"This offer is subject to availability and may be withdrawn at any time "
+"without prior notice."
+msgstr "يخضع هذا العرض للتوافر وقد يتم سحبه في أي وقت دون إشعار مسبق."
+
+#: .\templates\offer_detail.html:108
+msgid ""
+"Booking must be made during the promotional period to qualify for the "
+"special rate."
+msgstr "يجب إجراء الحجز خلال فترة العرض الترويجي للاستفادة من السعر الخاص."
+
+#: .\templates\offer_detail.html:112
+msgid ""
+"Standard cancellation and modification policies apply unless otherwise "
+"stated."
+msgstr "تُطبق سياسات الإلغاء والتعديل القياسية ما لم يُذكر خلاف ذلك."
+
+
+#: .\templates\offer_detail.html:116
+msgid "Not valid in conjunction with any other offers or promotions."
+msgstr "غير صالح مع أي عروض أو ترويجات أخرى."
+
+#: .\templates\service_detail.html:37
+msgid "Service Features"
+msgstr "مميزات الخدمة"
+
+#: .\templates\service_detail.html:41
+msgid "Personalized Consultation"
+msgstr "استشارة مخصصة"
+
+#: .\templates\service_detail.html:45
+msgid "24/7 Customer Support"
+msgstr "دعم العملاء على مدار الساعة"
+
+#: .\templates\service_detail.html:49
+msgid "Expert Travel Guidance"
+msgstr "إرشاد سفر احترافي"
+
+#: .\templates\service_detail.html:53
+msgid "Customized Itineraries"
+msgstr "جداول سفر مخصصة"
+
+#: .\templates\service_detail.html:61
+msgid "Back to Services"
+msgstr "العودة إلى الخدمات"
+
+#: .\templates\service_detail.html:67
+msgid "Contact on WhatsApp"
+msgstr "تواصل عبر واتساب"
+
+#: .\templates\service_detail.html:76
+msgid "How It Works"
+msgstr "كيف تعمل الخدمة"
+
+#: .\templates\service_detail.html:81
+msgid "Initial Consultation"
+msgstr "الاستشارة الأولية"
+
+#: .\templates\service_detail.html:82
+msgid "We discuss your travel preferences, requirements, and expectations."
+msgstr "نناقش تفضيلاتك ومتطلباتك وتوقعاتك للسفر."
+
+#: .\templates\service_detail.html:88
+msgid "Custom Planning"
+msgstr "تخطيط مخصص"
+
+#: .\templates\service_detail.html:89
+msgid "Our experts create a tailored travel plan based on your needs."
+msgstr "يقوم خبراؤنا بإنشاء خطة سفر مصممة خصيصاً وفقاً لاحتياجاتك."
+
+#: .\templates\service_detail.html:95
+msgid "Implementation"
+msgstr "التنفيذ"
+
+#: .\templates\service_detail.html:96
+msgid "We handle all bookings, arrangements, and logistics for you."
+msgstr "نتولى جميع الحجوزات والترتيبات واللوجستيات نيابةً عنك."
+
+#: .\templates\service_detail.html:103
+msgid "Why Choose Us"
+msgstr "لماذا تختارنا"
+
+#: .\templates\service_detail.html:107
+msgid "15+ Years of Experience"
+msgstr "أكثر من 15 سنة من الخبرة"
+
+#: .\templates\service_detail.html:111
+msgid "50,000+ Satisfied Clients"
+msgstr "أكثر من 50,000 عميل راضٍ"
+
+#: .\templates\service_detail.html:115
+msgid "120+ Worldwide Destinations"
+msgstr "أكثر من 120 وجهة حول العالم"
+
+#: .\templates\service_detail.html:119
+msgid "24/7 Dedicated Support"
+msgstr "دعم مخصص على مدار الساعة"
+
+#: .\templates\ticket_detail.html:44
+msgid "per person"
+msgstr "لكل شخص"
+
+#: .\templates\ticket_detail.html:48
+msgid "Permanent Ticket"
+msgstr "تذكرة دائمة"
+
+#: .\templates\ticket_detail.html:65
+msgid "Travel Period"
+msgstr "فترة السفر"
+
+#: .\templates\ticket_detail.html:70
+msgid "Availability"
+msgstr "التوفر"
+
+#: .\templates\ticket_detail.html:71
+msgid "Confirmed"
+msgstr "مؤكد"
+
+#: .\templates\ticket_detail.html:80
+msgid "Back to Tickets"
+msgstr "العودة إلى التذاكر"
+
+#: .\templates\ticket_detail.html:96
+msgid "24/7 Support"
+msgstr "دعم على مدار الساعة"
+
+#: .\templates\ticket_detail.html:97
+msgid "Round-the-clock customer service for all your travel needs"
+msgstr "خدمة عملاء على مدار الساعة لتلبية جميع احتياجات السفر الخاصة بك"
+
+#: .\templates\ticket_detail.html:102
+msgid "Instant Confirmation"
+msgstr "تأكيد فوري"
+
+#: .\templates\ticket_detail.html:103
+msgid "Get your ticket confirmed immediately after booking"
+msgstr "احصل على تأكيد لتذكرتك فوراً بعد الحجز"
+
+#: .\templates\ticket_detail.html:108
+msgid "Best Price Guarantee"
+msgstr "ضمان أفضل سعر"
+
+#: .\templates\ticket_detail.html:109
+msgid "We offer the most competitive prices in the market"
+msgstr "نقدم أكثر الأسعار تنافسية في السوق"
+
+#: .\templates\visa_detail.html:29
+msgid "Service Fee"
+msgstr "رسوم الخدمة"
+
+#: .\templates\visa_detail.html:40
+msgid "Processing Time"
+msgstr "مدة المعالجة"
+
+#: .\templates\visa_detail.html:41
+msgid "7-14 Business Days"
+msgstr "من 7 إلى 14 يوم عمل"
+
+#: .\templates\visa_detail.html:50
+msgid "Success Rate"
+msgstr "نسبة النجاح"
+
+#: .\templates\visa_detail.html:51
+#, python-format
+msgid "98%% Approved"
+msgstr "تمت الموافقة على 98%%"
+
+#: .\templates\visa_detail.html:60
+msgid "Document Review"
+msgstr "مراجعة المستندات"
+
+#: .\templates\visa_detail.html:61
+msgid "Free Assessment"
+msgstr "تقييم مجاني"
+
+#: .\templates\visa_detail.html:75
+msgid "Required Documents"
+msgstr "المستندات المطلوبة"
+
+#: .\templates\visa_detail.html:79
+msgid "Valid Passport"
+msgstr "جواز سفر ساري المفعول"
+
+#: .\templates\visa_detail.html:83
+msgid "Passport Photos"
+msgstr "صور جواز السفر"
+
+#: .\templates\visa_detail.html:87
+msgid "Application Form"
+msgstr "نموذج الطلب"
+
+#: .\templates\visa_detail.html:91
+msgid "Financial Proof"
+msgstr "إثبات مالي"
+
+#: .\templates\visa_detail.html:99
+msgid "Back to Visas"
+msgstr "العودة إلى التأشيرات"
+
+#: .\templates\visa_detail.html:105
+msgid "Apply via WhatsApp"
+msgstr "قدّم عبر واتساب"
+
+#: .\templates\visa_list.html:6
+msgid "Available Visas | Baran Tourism"
+msgstr "التأشيرات المتاحة | باران للسياحة"

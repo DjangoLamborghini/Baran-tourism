@@ -1,0 +1,120 @@
+[file name]: destination_detail.html
+[file content begin]
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block meta %}
+{% block title %}{{ destination.title }} | {% trans "Baran Tourism" %}{% endblock %}
+<meta name="description" content="Explore top destinations and exclusive travel offers by Baran Tourism.">
+<meta name="description" content="{{ destination.description|truncatechars:150 }}">
+<meta property="og:title" content="{{ destination.title }}">
+<meta property="og:description" content="{{ destination.description|truncatechars:150 }}">
+<meta property="og:image" content="{{ destination.image.url }}">
+{% endblock meta %}
+
+{% block content %}
+<section class="py-20 min-h-screen bg-charcoal">
+    <div class="container mx-auto px-6 max-w-4xl">
+        <div class="bg-black rounded-xl overflow-hidden border border-bronze/20 shadow-2xl">
+            {% if destination.image %}
+            <div class="h-96 bg-cover bg-center" style="background-image: url('{{ destination.image.url }}')"></div>
+            {% else %}
+            <div class="h-96 bg-gradient-to-br from-bronze-dark to-bronze flex items-center justify-center">
+                <i class="fas fa-map-marked-alt text-6xl text-charcoal"></i>
+            </div>
+            {% endif %}
+            
+            <div class="p-8">
+                <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between mb-6">
+                    <div class="lg:flex-1">
+                        <h1 class="font-serif text-3xl md:text-4xl font-bold mb-2">{{ destination.title }}</h1>
+                        <p class="text-bronze-light text-lg mb-4">
+                            <i class="fas fa-map-marker-alt mr-2"></i>{{ destination.location }}
+                        </p>
+                        
+                        {% if destination.airline_partner %}
+                        <div class="flex items-center mb-4">
+                            <div class="w-10 h-10 bg-bronze rounded-full flex items-center justify-center mr-3">
+                                <i class="fas fa-plane text-charcoal"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-400">{% trans "Airline Partner" %}</p>
+                                <p class="font-medium text-bronze">{{ destination.airline_partner }}</p>
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                {% if destination.description %}
+                <div class="prose prose-invert max-w-none mb-8">
+                    <p class="text-gray-300 leading-relaxed text-lg">{{ destination.description }}</p>
+                </div>
+                {% endif %}
+
+                {% if destination.start_date and destination.end_date %}
+                <div class="bg-charcoal rounded-lg p-4 mb-6 border border-bronze/10">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <i class="fas fa-calendar-alt text-bronze mr-3"></i>
+                            <div>
+                                <p class="text-sm text-gray-400">{% trans "Best Time to Visit" %}</p>
+                                <p class="font-medium">{{ destination.start_date }} → {{ destination.end_date }}</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-sm text-gray-400">{% trans "Weather" %}</p>
+                            <p class="font-medium text-bronze">{% trans "Perfect" %}</p>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 pt-6 border-t border-bronze/20">
+                    <a href="{% url 'home' %}#destinations" class="bg-bronze/20 hover:bg-bronze text-bronze hover:text-charcoal px-6 py-3 rounded-lg font-medium transition-colors duration-300 flex items-center justify-center">
+                        <i class="fas fa-arrow-left mr-2"></i> {% trans "Back to Destinations" %}
+                    </a>
+                    
+                    <a href="https://wa.me/+9647502153848?text=Hello%2C%20I'm%20interested%20in%20the%20destination%20{{ destination.title|urlencode }}" 
+                      target="_blank"
+                      class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-medium transition-colors duration-300 flex items-center justify-center flex-1">
+                        <i class="fab fa-whatsapp mr-2 text-lg"></i> {% trans "Book via WhatsApp" %}
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Highlights Section -->
+        <div class="mt-12">
+            <h2 class="font-serif text-2xl font-bold mb-6 text-center">{% trans "Destination Highlights" %}</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-black rounded-lg p-6 border border-bronze/20">
+                    <i class="fas fa-utensils text-bronze text-xl mb-3"></i>
+                    <h3 class="font-serif font-semibold mb-2">{% trans "Local Cuisine" %}</h3>
+                    <p class="text-gray-400 text-sm">{% trans "Experience authentic local dishes and culinary traditions unique to this destination." %}</p>
+                </div>
+                
+                <div class="bg-black rounded-lg p-6 border border-bronze/20">
+                    <i class="fas fa-landmark text-bronze text-xl mb-3"></i>
+                    <h3 class="font-serif font-semibold mb-2">{% trans "Cultural Heritage" %}</h3>
+                    <p class="text-gray-400 text-sm">{% trans "Explore historical sites and immerse yourself in rich cultural experiences." %}</p>
+                </div>
+                
+                <div class="bg-black rounded-lg p-6 border border-bronze/20">
+                    <i class="fas fa-camera text-bronze text-xl mb-3"></i>
+                    <h3 class="font-serif font-semibold mb-2">{% trans "Photo Opportunities" %}</h3>
+                    <p class="text-gray-400 text-sm">{% trans "Capture stunning moments at picturesque locations throughout your journey." %}</p>
+                </div>
+                
+                <div class="bg-black rounded-lg p-6 border border-bronze/20">
+                    <i class="fas fa-hiking text-bronze text-xl mb-3"></i>
+                    <h3 class="font-serif font-semibold mb-2">{% trans "Adventure Activities" %}</h3>
+                    <p class="text-gray-400 text-sm">{% trans "Engage in exciting outdoor activities and create unforgettable memories." %}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+[file content end]

@@ -1,0 +1,6 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+.bg-hero {
+  background-image: url("../images/hero-bg.jpg");
+}

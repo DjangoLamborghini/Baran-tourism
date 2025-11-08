@@ -1,0 +1,53 @@
+[file name]: hotel_detail.html
+[file content begin]
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{{ hotel.title }} | {% trans "Baran Tourism" %}{% endblock %}
+
+{% block content %}
+<section class="py-20 min-h-screen bg-black">
+    <div class="container mx-auto px-6 max-w-4xl">
+        <div class="bg-charcoal rounded-xl overflow-hidden border border-bronze/20 shadow-2xl">
+            {% if hotel.image %}
+            <div class="h-80 bg-cover bg-center" style="background-image: url('{{ hotel.image.url }}')"></div>
+            {% else %}
+            <div class="h-80 bg-gradient-to-br from-bronze-dark to-bronze flex items-center justify-center">
+                <i class="fas fa-hotel text-6xl text-charcoal"></i>
+            </div>
+            {% endif %}
+            
+            <div class="p-8">
+                <h1 class="font-serif text-3xl md:text-4xl font-bold mb-4">{{ hotel.title }}</h1>
+                
+                {% if hotel.country or hotel.city %}
+                <p class="text-bronze-light text-lg mb-6">
+                    <i class="fas fa-map-marker-alt mr-2"></i>{{ hotel.country }}{% if hotel.city %}, {{ hotel.city }}{% endif %}
+                </p>
+                {% endif %}
+                
+                {% if hotel.room_types %}
+                <div class="mb-8">
+                    <h3 class="font-serif text-xl font-semibold mb-3 text-bronze">{% trans "Room Types" %}</h3>
+                    <p class="text-gray-300 leading-relaxed whitespace-pre-line">{{ hotel.room_types }}</p>
+                </div>
+                {% endif %}
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 pt-6 border-t border-bronze/20">
+                    <a href="{% url 'hotel_list' %}" class="bg-bronze/20 hover:bg-bronze text-bronze hover:text-charcoal px-6 py-3 rounded-lg font-medium transition-colors duration-300 flex items-center justify-center">
+                        <i class="fas fa-arrow-left mr-2"></i> {% trans "Back to Hotels" %}
+                    </a>
+                    
+                    <a href="https://wa.me/+9647502153848?text=Hello%2C%20I'm%20interested%20in%20the%20hotel%20{{ hotel.title|urlencode }}"
+                       target="_blank"
+                       class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-medium transition-colors duration-300 flex items-center justify-center flex-1">
+                        <i class="fab fa-whatsapp mr-2 text-lg"></i> {% trans "Book via WhatsApp" %}
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+[file content end]

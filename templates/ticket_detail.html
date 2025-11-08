@@ -1,0 +1,115 @@
+[file name]: ticket_detail.html
+[file content begin]
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{{ ticket.title }} | {% trans "Baran Tourism" %}{% endblock %}
+
+{% block content %}
+<section class="py-20 min-h-screen bg-black">
+    <div class="container mx-auto px-6 max-w-4xl">
+        <div class="bg-charcoal rounded-xl overflow-hidden border border-bronze/20 shadow-2xl">
+            {% if ticket.image %}
+            <div class="h-96 bg-cover bg-center" style="background-image: url('{{ ticket.image.url }}')"></div>
+            {% else %}
+            <div class="h-96 bg-gradient-to-br from-bronze-dark to-bronze flex items-center justify-center">
+                <i class="fas fa-ticket-alt text-6xl text-charcoal"></i>
+            </div>
+            {% endif %}
+            
+            <div class="p-8">
+                <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between mb-6">
+                    <div class="lg:flex-1">
+                        <h1 class="font-serif text-3xl md:text-4xl font-bold mb-2">{{ ticket.title }}</h1>
+                        {% if ticket.location %}
+                        <p class="text-bronze-light text-lg mb-4">{{ ticket.location }}</p>
+                        {% endif %}
+                        
+                        {% if ticket.airline_partner %}
+                        <div class="flex items-center mb-4">
+                            <div class="w-10 h-10 bg-bronze rounded-full flex items-center justify-center mr-3">
+                                <i class="fas fa-plane text-charcoal"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-400">{% trans "Airline Partner" %}</p>
+                                <p class="font-medium text-bronze">{{ ticket.airline_partner }}</p>
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="lg:text-right mt-4 lg:mt-0">
+                        {% if ticket.price %}
+                        <div class="text-3xl font-serif font-bold text-bronze mb-2">${{ ticket.price }}</div>
+                        <p class="text-sm text-gray-400">{% trans "per person" %}</p>
+                        {% endif %}
+                        
+                        {% if ticket.is_permanent %}
+                        <span class="inline-block bg-bronze/20 text-bronze text-sm px-3 py-1 rounded-full mt-2">{% trans "Permanent Ticket" %}</span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                {% if ticket.description %}
+                <div class="prose prose-invert max-w-none mb-8">
+                    <p class="text-gray-300 leading-relaxed text-lg">{{ ticket.description }}</p>
+                </div>
+                {% endif %}
+
+                {% if ticket.start_date and ticket.end_date %}
+                <div class="bg-black rounded-lg p-4 mb-6 border border-bronze/10">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <i class="fas fa-calendar-alt text-bronze mr-3"></i>
+                            <div>
+                                <p class="text-sm text-gray-400">{% trans "Travel Period" %}</p>
+                                <p class="font-medium">{{ ticket.start_date }} → {{ ticket.end_date }}</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-sm text-gray-400">{% trans "Availability" %}</p>
+                            <p class="font-medium text-bronze">{% trans "Confirmed" %}</p>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 pt-6 border-t border-bronze/20">
+                    <a href="{% url 'home' %}#tickets" class="bg-bronze/20 hover:bg-bronze text-bronze hover:text-charcoal px-6 py-3 rounded-lg font-medium transition-colors duration-300 flex items-center justify-center">
+                        <i class="fas fa-arrow-left mr-2"></i> {% trans "Back to Tickets" %}
+                    </a>
+                    
+                    <a href="https://wa.me/+9647502153848?text=Hello%2C%20I'm%20interested%20in%20the%20ticket%20{{ ticket.title|urlencode }}" 
+                      target="_blank"
+                      class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-medium transition-colors duration-300 flex items-center justify-center flex-1">
+                        <i class="fab fa-whatsapp mr-2 text-lg"></i> {% trans "Book via WhatsApp" %}
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Additional Info Section -->
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-charcoal rounded-lg p-6 border border-bronze/20 text-center">
+                <i class="fas fa-headset text-2xl text-bronze mb-3"></i>
+                <h3 class="font-serif font-semibold mb-2">{% trans "24/7 Support" %}</h3>
+                <p class="text-gray-400 text-sm">{% trans "Round-the-clock customer service for all your travel needs" %}</p>
+            </div>
+            
+            <div class="bg-charcoal rounded-lg p-6 border border-bronze/20 text-center">
+                <i class="fas fa-plane text-2xl text-bronze mb-3"></i>
+                <h3 class="font-serif font-semibold mb-2">{% trans "Instant Confirmation" %}</h3>
+                <p class="text-gray-400 text-sm">{% trans "Get your ticket confirmed immediately after booking" %}</p>
+            </div>
+            
+            <div class="bg-charcoal rounded-lg p-6 border border-bronze/20 text-center">
+                <i class="fas fa-shield-alt text-2xl text-bronze mb-3"></i>
+                <h3 class="font-serif font-semibold mb-2">{% trans "Best Price Guarantee" %}</h3>
+                <p class="text-gray-400 text-sm">{% trans "We offer the most competitive prices in the market" %}</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+[file content end]

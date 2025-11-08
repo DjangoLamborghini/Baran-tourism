@@ -1,0 +1,47 @@
+[file name]: visa_list.html
+[file content begin]
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Available Visas | Baran Tourism" %}{% endblock %}
+
+{% block content %}
+<section id="visas" class="py-20 bg-charcoal">
+    <div class="container mx-auto px-6">
+        <h2 class="font-serif text-3xl md:text-4xl font-bold mb-10 text-center">
+            {% trans "Available" %} <span class="text-bronze">{% trans "Visas" %}</span>
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for visa in visas %}
+            <div class="bg-black rounded-xl overflow-hidden border border-bronze/20 shadow-lg group hover:shadow-xl transition-all duration-500">
+                {% if visa.image %}
+                <div class="h-48 bg-cover bg-center relative" style="background-image: url('{{ visa.image.url }}')">
+                    <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-all duration-500"></div>
+                </div>
+                {% else %}
+                <div class="h-48 bg-gradient-to-br from-bronze-dark to-bronze flex items-center justify-center">
+                    <i class="fas fa-passport text-4xl text-charcoal"></i>
+                </div>
+                {% endif %}
+                <div class="p-6">
+                    <h3 class="font-serif text-xl font-semibold mb-2">{{ visa.title }}</h3>
+                    {% if visa.price %}
+                    <p class="text-bronze font-semibold mb-3">${{ visa.price }}</p>
+                    {% endif %}
+                    <p class="text-gray-400 mb-3">{{ visa.description|truncatewords:20 }}</p>
+                    <a href="{% url 'visa_detail' visa.id %}" class="inline-block bg-bronze hover:bg-bronze-light text-charcoal font-semibold px-4 py-2 rounded-lg transition-colors duration-300">
+                        {% trans "View Details" %}
+                    </a>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-span-full text-center py-12">
+                <i class="fas fa-passport text-4xl text-bronze/50 mb-4"></i>
+                <p class="text-gray-400">{% trans "No visas available." %}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}
+[file content end]

@@ -1,0 +1,113 @@
+[file name]: visa_detail.html
+[file content begin]
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{{ visa.title }} | {% trans "Baran Tourism" %}{% endblock %}
+
+{% block content %}
+<section class="py-20 min-h-screen bg-charcoal">
+    <div class="container mx-auto px-6 max-w-4xl">
+        <div class="bg-black rounded-xl overflow-hidden border border-bronze/20 shadow-2xl">
+            {% if visa.image %}
+            <div class="h-80 bg-cover bg-center" style="background-image: url('{{ visa.image.url }}')"></div>
+            {% else %}
+            <div class="h-80 bg-gradient-to-br from-bronze-dark to-bronze flex items-center justify-center">
+                <i class="fas fa-passport text-6xl text-charcoal"></i>
+            </div>
+            {% endif %}
+            
+            <div class="p-8">
+                <h1 class="font-serif text-3xl md:text-4xl font-bold mb-6">{{ visa.title }}</h1>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    {% if visa.price %}
+                    <div class="bg-charcoal rounded-lg p-4 border border-bronze/20">
+                        <div class="flex items-center mb-3">
+                            <i class="fas fa-tag text-bronze mr-3"></i>
+                            <div>
+                                <p class="text-sm text-gray-400">{% trans "Service Fee" %}</p>
+                                <p class="font-medium text-bronze text-xl">${{ visa.price }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    <div class="bg-charcoal rounded-lg p-4 border border-bronze/20">
+                        <div class="flex items-center mb-3">
+                            <i class="fas fa-clock text-bronze mr-3"></i>
+                            <div>
+                                <p class="text-sm text-gray-400">{% trans "Processing Time" %}</p>
+                                <p class="font-medium">{% trans "7-14 Business Days" %}</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-charcoal rounded-lg p-4 border border-bronze/20">
+                        <div class="flex items-center mb-3">
+                            <i class="fas fa-check-circle text-bronze mr-3"></i>
+                            <div>
+                                <p class="text-sm text-gray-400">{% trans "Success Rate" %}</p>
+                                <p class="font-medium">{% trans "98% Approved" %}</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-charcoal rounded-lg p-4 border border-bronze/20">
+                        <div class="flex items-center mb-3">
+                            <i class="fas fa-user-shield text-bronze mr-3"></i>
+                            <div>
+                                <p class="text-sm text-gray-400">{% trans "Document Review" %}</p>
+                                <p class="font-medium">{% trans "Free Assessment" %}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {% if visa.description %}
+                <div class="prose prose-invert max-w-none mb-8">
+                    <p class="text-gray-300 leading-relaxed text-lg">{{ visa.description }}</p>
+                </div>
+                {% endif %}
+
+                <!-- Required Documents -->
+                <div class="bg-charcoal rounded-lg p-6 mb-6 border border-bronze/10">
+                    <h3 class="font-serif text-xl font-semibold mb-4 text-bronze">{% trans "Required Documents" %}</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <div class="flex items-center">
+                            <i class="fas fa-file-passport text-bronze mr-3"></i>
+                            <span>{% trans "Valid Passport" %}</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-id-card text-bronze mr-3"></i>
+                            <span>{% trans "Passport Photos" %}</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-file-invoice text-bronze mr-3"></i>
+                            <span>{% trans "Application Form" %}</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-money-bill-wave text-bronze mr-3"></i>
+                            <span>{% trans "Financial Proof" %}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 pt-6 border-t border-bronze/20">
+                    <a href="{% url 'visa_list' %}" class="bg-bronze/20 hover:bg-bronze text-bronze hover:text-charcoal px-6 py-3 rounded-lg font-medium transition-colors duration-300 flex items-center justify-center">
+                        <i class="fas fa-arrow-left mr-2"></i> {% trans "Back to Visas" %}
+                    </a>
+                    
+                    <a href="https://wa.me/+9647502153848?text=Hello%2C%20I'm%20interested%20in%20the%20visa%20{{ visa.title|urlencode }}"
+                       target="_blank"
+                       class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-medium transition-colors duration-300 flex items-center justify-center flex-1">
+                        <i class="fab fa-whatsapp mr-2 text-lg"></i> {% trans "Apply via WhatsApp" %}
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+[file content end]

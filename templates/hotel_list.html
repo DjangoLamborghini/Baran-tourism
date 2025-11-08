@@ -1,0 +1,45 @@
+[file name]: hotel_list.html
+[file content begin]
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Featured Hotels | Baran Tourism" %}{% endblock %}
+
+{% block content %}
+<section id="hotels" class="py-20 bg-black">
+    <div class="container mx-auto px-6">
+        <h2 class="font-serif text-3xl md:text-4xl font-bold mb-10 text-center">
+            {% trans "Featured" %} <span class="text-bronze">{% trans "Hotels" %}</span>
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for hotel in hotels %}
+            <div class="bg-charcoal rounded-xl overflow-hidden border border-bronze/20 shadow-lg group hover:shadow-xl transition-all duration-500">
+                {% if hotel.image %}
+                <div class="h-56 bg-cover bg-center relative" style="background-image: url('{{ hotel.image.url }}')">
+                    <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-all duration-500"></div>
+                </div>
+                {% else %}
+                <div class="h-56 bg-gradient-to-br from-bronze-dark to-bronze flex items-center justify-center">
+                    <i class="fas fa-hotel text-4xl text-charcoal"></i>
+                </div>
+                {% endif %}
+                <div class="p-6">
+                    <h3 class="font-serif text-xl font-semibold mb-2">{{ hotel.title }}</h3>
+                    <p class="text-gray-400 mb-2">{{ hotel.country }}{% if hotel.city %}, {{ hotel.city }}{% endif %}</p>
+                    <p class="text-gray-400 mb-3">{% trans "Room Types:" %} {{ hotel.room_types }}</p>
+                    <a href="{% url 'hotel_detail' hotel.id %}" class="inline-block bg-bronze hover:bg-bronze-light text-charcoal font-semibold px-4 py-2 rounded-lg transition-colors duration-300">
+                        {% trans "View Details" %}
+                    </a>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-span-full text-center py-12">
+                <i class="fas fa-hotel text-4xl text-bronze/50 mb-4"></i>
+                <p class="text-gray-400">{% trans "No hotels available." %}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}
+[file content end]

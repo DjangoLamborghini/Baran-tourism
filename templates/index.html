@@ -1,0 +1,456 @@
+{% extends "base.html" %}
+{% load static %}
+{% load i18n %}
+
+{% block meta %}
+{% block title %}{% trans "Home | Baran Tourism" %}{% endblock %}
+<meta name="Baran Tourism" content="Luxury travel, destinations, and exclusive packages worldwide.">
+{% endblock meta %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="relative min-h-screen flex items-center justify-center bg-cover bg-center bg-no-repeat bg-hero">
+    <div class="absolute inset-0 bg-black/60"></div>
+    <div class="relative z-10 container mx-auto px-6 text-center">
+        <h1 class="font-serif text-4xl md:text-6xl font-bold mb-6">
+            {% trans "Discover The World With" %} <span class="text-bronze">{% trans "Baran Tourism" %}</span>
+        </h1>
+        <p class="text-xl text-gray-300 max-w-2xl mx-auto mb-10">
+            {% trans "Experience luxury, culture, and unforgettable adventures." %}
+        </p>
+        
+        <!-- Quick Links -->
+        <div class="mt-12 flex flex-wrap justify-center gap-6">
+            <a href="#destinations" class="flex flex-col items-center group cursor-pointer">
+                <div class="w-16 h-16 rounded-full bg-charcoal/80 border border-bronze/30 flex items-center justify-center group-hover:bg-bronze transition-colors duration-300">
+                    <i class="fas fa-map-marked-alt text-bronze group-hover:text-charcoal text-xl"></i>
+                </div>
+                <span class="mt-2">{% trans "Destinations" %}</span>
+            </a>
+            <a href="#tickets" class="flex flex-col items-center group cursor-pointer">
+                <div class="w-16 h-16 rounded-full bg-charcoal/80 border border-bronze/30 flex items-center justify-center group-hover:bg-bronze transition-colors duration-300">
+                    <i class="fas fa-ticket-alt text-bronze group-hover:text-charcoal text-xl"></i>
+                </div>
+                <span class="mt-2">{% trans "Tickets" %}</span>
+            </a>
+            <a href="#offers" class="flex flex-col items-center group cursor-pointer">
+                <div class="w-16 h-16 rounded-full bg-charcoal/80 border border-bronze/30 flex items-center justify-center group-hover:bg-bronze transition-colors duration-300">
+                    <i class="fas fa-tags text-bronze group-hover:text-charcoal text-xl"></i>
+                </div>
+                <span class="mt-2">{% trans "Offers" %}</span>
+            </a>
+            <a href="#visas" class="flex flex-col items-center group cursor-pointer">
+                <div class="w-16 h-16 rounded-full bg-charcoal/80 border border-bronze/30 flex items-center justify-center group-hover:bg-bronze transition-colors duration-300">
+                    <i class="fas fa-passport text-bronze group-hover:text-charcoal text-xl"></i>
+                </div>
+                <span class="mt-2">{% trans "Visas" %}</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Destinations Section -->
+<section id="destinations" class="py-20 bg-charcoal">
+    <div class="container mx-auto px-6">
+        <h2 class="font-serif text-3xl md:text-4xl font-bold mb-10 text-center">
+            {% trans "Top" %} <span class="text-bronze">{% trans "Destinations" %}</span>
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for destination in destinations %}
+            <div class="bg-black rounded-xl overflow-hidden border border-bronze/20 shadow-lg group hover:shadow-xl transition-all duration-500">
+                {% if destination.image %}
+                <div class="h-56 bg-cover bg-center relative" style="background-image: url('{{ destination.image.url }}')">
+                    <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-all duration-500"></div>
+                </div>
+                {% else %}
+                <div class="h-56 bg-gradient-to-br from-bronze-dark to-bronze flex items-center justify-center">
+                    <i class="fas fa-map-marker-alt text-4xl text-charcoal"></i>
+                </div>
+                {% endif %}
+                <div class="p-6">
+                    <h3 class="font-serif text-xl font-semibold mb-2">{{ destination.title }}</h3>
+                    {% if destination.location %}
+                    <p class="text-sm text-bronze-light mb-2">{{ destination.location }}</p>
+                    {% endif %}
+                    {% if destination.airline_partner %}
+                    <p class="text-xs text-gray-400 mb-3">
+                        <i class="fas fa-plane mr-1"></i> {% trans "Airline Partner:" %} <span class="font-medium text-bronze">{{ destination.airline_partner }}</span>
+                    </p>
+                    {% endif %}
+                    <a href="{% url 'destination_detail' destination.id %}" class="inline-block bg-bronze hover:bg-bronze-light text-charcoal font-semibold px-4 py-2 rounded-lg transition-colors duration-300">
+                        {% trans "View Details" %}
+                    </a>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-span-full text-center py-12">
+                <i class="fas fa-map-marked-alt text-4xl text-bronze/50 mb-4"></i>
+                <p class="text-gray-400">{% trans "No destinations available." %}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Offers Section -->
+<section id="offers" class="py-20 bg-black">
+    <div class="container mx-auto px-6">
+        <h2 class="font-serif text-3xl md:text-4xl font-bold mb-10 text-center">
+            {% trans "Exclusive" %} <span class="text-bronze">{% trans "Offers" %}</span>
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for offer in offers %}
+            <div class="bg-charcoal rounded-xl overflow-hidden border border-bronze/20 shadow-lg group hover:shadow-xl transition-all duration-500">
+                {% if offer.image %}
+                <div class="h-48 bg-cover bg-center relative" style="background-image: url('{{ offer.image.url }}')">
+                    <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-all duration-500"></div>
+                    {% if offer.price %}
+                    <div class="absolute top-4 right-4 bg-bronze text-charcoal px-3 py-1 rounded-full font-bold">
+                        ${{ offer.price }}
+                    </div>
+                    {% endif %}
+                </div>
+                {% else %}
+                <div class="h-48 bg-gradient-to-br from-bronze to-gold flex items-center justify-center relative">
+                    {% if offer.price %}
+                    <div class="absolute top-4 right-4 bg-charcoal text-bronze px-3 py-1 rounded-full font-bold">
+                        ${{ offer.price }}
+                    </div>
+                    {% endif %}
+                    <i class="fas fa-gift text-4xl text-charcoal"></i>
+                </div>
+                {% endif %}
+                <div class="p-6">
+                    <h3 class="font-serif text-xl font-semibold mb-2">{{ offer.title }}</h3>
+                    {% if offer.airline_partner %}
+                    <p class="text-xs text-bronze-light mb-3">
+                        <i class="fas fa-plane mr-1"></i> {% trans "Airline Partner:" %} {{ offer.airline_partner }}
+                    </p>
+                    {% endif %}
+                    <a href="{% url 'offer_detail' offer.id %}" class="inline-block bg-bronze hover:bg-bronze-light text-charcoal font-semibold px-4 py-2 rounded-lg transition-colors duration-300">
+                        {% trans "View Details" %}
+                    </a>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-span-full text-center py-12">
+                <i class="fas fa-tags text-4xl text-bronze/50 mb-4"></i>
+                <p class="text-gray-400">{% trans "No offers available." %}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Tickets Section -->
+<section id="tickets" class="py-20 bg-charcoal">
+    <div class="container mx-auto px-6">
+        <h2 class="font-serif text-3xl md:text-4xl font-bold mb-10 text-center">
+            {% trans "Available" %} <span class="text-bronze">{% trans "Tickets" %}</span>
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for ticket in tickets %}
+            <div class="bg-black rounded-xl overflow-hidden border border-bronze/20 shadow-lg group hover:shadow-xl transition-all duration-500">
+                {% if ticket.image %}
+                <div class="h-48 bg-cover bg-center relative" style="background-image: url('{{ ticket.image.url }}')">
+                    <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-all duration-500"></div>
+                </div>
+                {% else %}
+                <div class="h-48 bg-gradient-to-br from-bronze-dark to-bronze flex items-center justify-center">
+                    <i class="fas fa-ticket-alt text-4xl text-charcoal"></i>
+                </div>
+                {% endif %}
+                <div class="p-6">
+                    <h3 class="font-serif text-xl font-semibold mb-2">{{ ticket.title }}</h3>
+                    {% if ticket.airline_partner %}
+                    <p class="text-xs text-bronze-light mb-2">
+                        <i class="fas fa-plane mr-1"></i> {% trans "Airline Partner:" %} {{ ticket.airline_partner }}
+                    </p>
+                    {% endif %}
+                    {% if ticket.price %}
+                    <p class="text-bronze font-semibold mb-3">${{ ticket.price }}</p>
+                    {% endif %}
+                    <a href="{% url 'ticket_detail' ticket.id %}" class="inline-block bg-bronze hover:bg-bronze-light text-charcoal font-semibold px-4 py-2 rounded-lg transition-colors duration-300">
+                        {% trans "View Details" %}
+                    </a>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-span-full text-center py-12">
+                <i class="fas fa-ticket-alt text-4xl text-bronze/50 mb-4"></i>
+                <p class="text-gray-400">{% trans "No tickets available." %}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section id="services" class="py-20 bg-black">
+    <div class="container mx-auto px-6">
+        <h2 class="font-serif text-3xl md:text-4xl font-bold mb-10 text-center">
+            {% trans "Our" %} <span class="text-bronze">{% trans "Services" %}</span>
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for service in services %}
+            <div class="bg-charcoal rounded-xl overflow-hidden border border-bronze/20 shadow-lg group hover:shadow-xl transition-all duration-500">
+                {% if service.image %}
+                <div class="h-48 bg-cover bg-center relative" style="background-image: url('{{ service.image.url }}')">
+                    <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-all duration-500"></div>
+                </div>
+                {% else %}
+                <div class="h-48 bg-gradient-to-br from-bronze-dark to-bronze flex items-center justify-center">
+                    <i class="fas fa-concierge-bell text-4xl text-charcoal"></i>
+                </div>
+                {% endif %}
+                <div class="p-6">
+                    <h3 class="font-serif text-xl font-semibold mb-2">{{ service.title }}</h3>
+                    <p class="text-gray-400 mb-3">{{ service.description|truncatewords:20 }}</p>
+                    <a href="{% url 'service_detail' service.id %}" class="inline-block bg-bronze hover:bg-bronze-light text-charcoal font-semibold px-4 py-2 rounded-lg transition-colors duration-300">
+                        {% trans "View Details" %}
+                    </a>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-span-full text-center py-12">
+                <i class="fas fa-concierge-bell text-4xl text-bronze/50 mb-4"></i>
+                <p class="text-gray-400">{% trans "No services available." %}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Visas Section -->
+<section id="visas" class="py-20 bg-charcoal">
+    <div class="container mx-auto px-6">
+        <h2 class="font-serif text-3xl md:text-4xl font-bold mb-10 text-center">
+            {% trans "Available" %} <span class="text-bronze">{% trans "Visas" %}</span>
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for visa in visas %}
+            <div class="bg-black rounded-xl overflow-hidden border border-bronze/20 shadow-lg group hover:shadow-xl transition-all duration-500">
+                {% if visa.image %}
+                <div class="h-48 bg-cover bg-center relative" style="background-image: url('{{ visa.image.url }}')">
+                    <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-all duration-500"></div>
+                </div>
+                {% else %}
+                <div class="h-48 bg-gradient-to-br from-bronze-dark to-bronze flex items-center justify-center">
+                    <i class="fas fa-passport text-4xl text-charcoal"></i>
+                </div>
+                {% endif %}
+                <div class="p-6">
+                    <h3 class="font-serif text-xl font-semibold mb-2">{{ visa.title }}</h3>
+                    <p class="text-gray-400 mb-2">{{ visa.description|truncatewords:20 }}</p>
+                    {% if visa.price %}
+                    <p class="text-bronze font-semibold mb-3">${{ visa.price }}</p>
+                    {% endif %}
+                    <a href="{% url 'visa_detail' visa.id %}" class="inline-block bg-bronze hover:bg-bronze-light text-charcoal font-semibold px-4 py-2 rounded-lg transition-colors duration-300">
+                        {% trans "View Details" %}
+                    </a>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-span-full text-center py-12">
+                <i class="fas fa-passport text-4xl text-bronze/50 mb-4"></i>
+                <p class="text-gray-400">{% trans "No visas available." %}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Hotels Section -->
+<section id="hotels" class="py-20 bg-black">
+    <div class="container mx-auto px-6">
+        <h2 class="font-serif text-3xl md:text-4xl font-bold mb-10 text-center">
+            {% trans "Featured" %} <span class="text-bronze">{% trans "Hotels" %}</span>
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for hotel in hotels %}
+            <div class="bg-charcoal rounded-xl overflow-hidden border border-bronze/20 shadow-lg group hover:shadow-xl transition-all duration-500">
+                {% if hotel.image %}
+                <div class="h-48 bg-cover bg-center relative" style="background-image: url('{{ hotel.image.url }}')">
+                    <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-all duration-500"></div>
+                </div>
+                {% else %}
+                <div class="h-48 bg-gradient-to-br from-bronze-dark to-bronze flex items-center justify-center">
+                    <i class="fas fa-hotel text-4xl text-charcoal"></i>
+                </div>
+                {% endif %}
+                <div class="p-6">
+                    <h3 class="font-serif text-xl font-semibold mb-2">{{ hotel.title }}</h3>
+                    <p class="text-gray-400 mb-2">{{ hotel.country }}, {{ hotel.city }}</p>
+                    <p class="text-gray-400 mb-3">{% trans "Room Types:" %} {{ hotel.room_types }}</p>
+                    <a href="{% url 'hotel_detail' hotel.id %}" class="inline-block bg-bronze hover:bg-bronze-light text-charcoal font-semibold px-4 py-2 rounded-lg transition-colors duration-300">
+                        {% trans "View Details" %}
+                    </a>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-span-full text-center py-12">
+                <i class="fas fa-hotel text-4xl text-bronze/50 mb-4"></i>
+                <p class="text-gray-400">{% trans "No hotels available." %}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Bus Tours Section -->
+<section id="buses" class="py-20 bg-charcoal">
+    <div class="container mx-auto px-6">
+        <h2 class="font-serif text-3xl md:text-4xl font-bold mb-10 text-center">
+            {% trans "Tour" %} <span class="text-bronze">{% trans "Buses" %}</span>
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for bus in buses %}
+            <div class="bg-black rounded-xl overflow-hidden border border-bronze/20 shadow-lg group hover:shadow-xl transition-all duration-500">
+                {% if bus.image %}
+                <div class="h-48 bg-cover bg-center relative" style="background-image: url('{{ bus.image.url }}')">
+                    <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-all duration-500"></div>
+                </div>
+                {% else %}
+                <div class="h-48 bg-gradient-to-br from-bronze-dark to-bronze flex items-center justify-center">
+                    <i class="fas fa-bus text-4xl text-charcoal"></i>
+                </div>
+                {% endif %}
+                <div class="p-6">
+                    <h3 class="font-serif text-xl font-semibold mb-2">{{ bus.title }}</h3>
+                    <p class="text-gray-400 mb-2">{% trans "Destination:" %} {{ bus.destination }}</p>
+                    <p class="text-gray-400 mb-2">{% trans "Departure:" %} {{ bus.departure_date }} - {{ bus.departure_time }}</p>
+                    <p class="text-gray-400 mb-3">{% trans "Return:" %} {{ bus.return_date }}</p>
+                    {% if bus.cost %}
+                    <p class="text-bronze font-semibold mb-3">${{ bus.cost }}</p>
+                    {% endif %}
+                    <a href="{% url 'bus_detail' bus.id %}" class="inline-block bg-bronze hover:bg-bronze-light text-charcoal font-semibold px-4 py-2 rounded-lg transition-colors duration-300">
+                        {% trans "View Details" %}
+                    </a>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-span-full text-center py-12">
+                <i class="fas fa-bus text-4xl text-bronze/50 mb-4"></i>
+                <p class="text-gray-400">{% trans "No buses available." %}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Minimalist Map Section -->
+<section id="agency-map" class="py-20 bg-gray-100">
+    <div class="container mx-auto px-6">
+        <h2 class="font-serif text-3xl md:text-4xl font-bold mb-6 text-center text-gray-800">
+            {% trans "Our Location" %}
+        </h2>
+        <p class="text-gray-600 text-center max-w-md mx-auto mb-12">
+            {% trans "Visit our flagship agency in the city center" %}
+        </p>
+        
+        <!-- Map Container -->
+        <div class="bg-white rounded-xl overflow-hidden border border-gray-300 shadow-sm">
+            <div id="world-map" class="h-96 w-full"></div>
+        </div>
+        
+        <!-- Simple Location Info -->
+        <div class="mt-8 text-center">
+            <div class="inline-flex items-center gap-4 text-gray-700">
+                <div class="flex items-center">
+                    <i class="fas fa-map-marker-alt text-amber-700 mr-2"></i>
+                    <span class="text-sm">{% trans "City Center District" %}</span>
+                </div>
+                <div class="w-1 h-1 bg-amber-700 rounded-full"></div>
+                <div class="flex items-center">
+                    <i class="fas fa-clock text-amber-700 mr-2"></i>
+                    <span class="text-sm">{% trans "9AM - 7PM" %}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</style>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<style>
+    .leaflet-container {
+        background: #f8f8f8 !important;
+        font-family: inherit;
+    }
+    .leaflet-popup-content-wrapper {
+        background: #ffffff !important;
+        color: #374151 !important;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+    .leaflet-popup-tip {
+        background: #ffffff !important;
+        border: 1px solid #d1d5db;
+    }
+    .minimal-marker {
+        background: #92400e;
+        border: 3px solid #ffffff;
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        box-shadow: 0 2px 8px rgba(146, 64, 14, 0.3);
+    }
+    .leaflet-control-zoom a {
+        background: #ffffff !important;
+        color: #92400e !important;
+        border: 1px solid #d1d5db !important;
+    }
+    .leaflet-control-zoom a:hover {
+        background: #f3f4f6 !important;
+    }
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Exact coordinates provided
+    const agencyLocation = [36.86272039528691, 42.955860612812224];
+    
+    // Initialize the map centered on the exact location
+    const map = L.map('world-map').setView(agencyLocation, 16);
+    
+    // Add a light grey tile layer for minimalist look
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+        subdomains: 'abcd',
+        maxZoom: 20
+    }).addTo(map);
+    
+    // Create simple brown marker
+    const minimalIcon = L.divIcon({
+        className: 'minimal-marker',
+        html: `<div style="background: #92400e; width: 20px; height: 20px; border-radius: 50%; border: 3px solid #ffffff; box-shadow: 0 2px 8px rgba(146, 64, 14, 0.3);"></div>`,
+        iconSize: [20, 20],
+        iconAnchor: [10, 10]
+    });
+    
+    // Add the main agency marker
+    const marker = L.marker(agencyLocation, {
+        icon: minimalIcon
+    }).addTo(map);
+    
+    // Simple popup content
+    const popupContent = `
+        <div class="p-3 min-w-[200px] text-center">
+            <h3 class="font-semibold text-gray-800 mb-2">Baran Tourism</h3>
+            <p class="text-sm text-gray-600 mb-3">{% trans "Luxury Travel Agency" %}</p>
+            <div class="border-t border-gray-200 pt-2">
+                <p class="text-xs text-gray-500">{% trans "Open 9:00 AM - 7:00 PM" %}</p>
+            </div>
+        </div>
+    `;
+    
+    marker.bindPopup(popupContent).openPopup();
+    
+    // Remove default leaflet attribution for cleaner look
+    map.attributionControl.setPrefix('');
+});
+</script>
+
+{% endblock %}

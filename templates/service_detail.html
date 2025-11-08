@@ -1,0 +1,127 @@
+[file name]: service_detail.html
+[file content begin]
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block meta %}
+{% block title %}{{ service.title }} | {% trans "Baran Tourism" %}{% endblock %}
+<meta name="Baran Tourism - Our Services" content="Visa, hotels, transport — all in one place.">
+{% endblock meta %}
+
+
+{% block content %}
+<section class="py-20 min-h-screen bg-charcoal">
+    <div class="container mx-auto px-6 max-w-4xl">
+        <div class="bg-black rounded-xl overflow-hidden border border-bronze/20 shadow-2xl">
+            {% if service.image %}
+            <div class="h-96 bg-cover bg-center" style="background-image: url('{{ service.image.url }}')"></div>
+            {% else %}
+            <div class="h-96 bg-gradient-to-br from-bronze-dark to-bronze flex items-center justify-center">
+                <i class="fas fa-concierge-bell text-6xl text-charcoal"></i>
+            </div>
+            {% endif %}
+            
+            <div class="p-8">
+                <div class="mb-6">
+                    <h1 class="font-serif text-3xl md:text-4xl font-bold mb-4">{{ service.title }}</h1>
+                </div>
+
+                {% if service.description %}
+                <div class="prose prose-invert max-w-none mb-8">
+                    <p class="text-gray-300 leading-relaxed text-lg">{{ service.description }}</p>
+                </div>
+                {% endif %}
+
+                <!-- Service Features -->
+                <div class="bg-charcoal rounded-lg p-6 mb-6 border border-bronze/10">
+                    <h3 class="font-serif text-xl font-semibold mb-4 text-bronze">{% trans "Service Features" %}</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-bronze mr-3"></i>
+                            <span>{% trans "Personalized Consultation" %}</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-bronze mr-3"></i>
+                            <span>{% trans "24/7 Customer Support" %}</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-bronze mr-3"></i>
+                            <span>{% trans "Expert Travel Guidance" %}</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-bronze mr-3"></i>
+                            <span>{% trans "Customized Itineraries" %}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 pt-6 border-t border-bronze/20">
+                    <a href="{% url 'home' %}#services" class="bg-bronze/20 hover:bg-bronze text-bronze hover:text-charcoal px-6 py-3 rounded-lg font-medium transition-colors duration-300 flex items-center justify-center">
+                        <i class="fas fa-arrow-left mr-2"></i> {% trans "Back to Services" %}
+                    </a>
+                    
+                    <a href="https://wa.me/+9647502153848?text=Hello%2C%20I'm%20interested%20in%20the%20service%20{{ service.title|urlencode }}" 
+                      target="_blank"
+                      class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-medium transition-colors duration-300 flex items-center justify-center flex-1">
+                        <i class="fab fa-whatsapp mr-2 text-lg"></i> {% trans "Contact on WhatsApp" %}
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Additional Services Info -->
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="bg-black rounded-xl p-6 border border-bronze/20">
+                <h3 class="font-serif text-xl font-semibold mb-4 text-bronze">{% trans "How It Works" %}</h3>
+                <div class="space-y-4">
+                    <div class="flex items-start">
+                        <div class="w-8 h-8 rounded-full bg-bronze flex items-center justify-center text-charcoal font-bold mr-4 flex-shrink-0">1</div>
+                        <div>
+                            <h4 class="font-medium mb-1">{% trans "Initial Consultation" %}</h4>
+                            <p class="text-gray-400 text-sm">{% trans "We discuss your travel preferences, requirements, and expectations." %}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <div class="w-8 h-8 rounded-full bg-bronze flex items-center justify-center text-charcoal font-bold mr-4 flex-shrink-0">2</div>
+                        <div>
+                            <h4 class="font-medium mb-1">{% trans "Custom Planning" %}</h4>
+                            <p class="text-gray-400 text-sm">{% trans "Our experts create a tailored travel plan based on your needs." %}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <div class="w-8 h-8 rounded-full bg-bronze flex items-center justify-center text-charcoal font-bold mr-4 flex-shrink-0">3</div>
+                        <div>
+                            <h4 class="font-medium mb-1">{% trans "Implementation" %}</h4>
+                            <p class="text-gray-400 text-sm">{% trans "We handle all bookings, arrangements, and logistics for you." %}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-black rounded-xl p-6 border border-bronze/20">
+                <h3 class="font-serif text-xl font-semibold mb-4 text-bronze">{% trans "Why Choose Us" %}</h3>
+                <div class="space-y-3">
+                    <div class="flex items-center">
+                        <i class="fas fa-award text-bronze mr-3"></i>
+                        <span>{% trans "15+ Years of Experience" %}</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-users text-bronze mr-3"></i>
+                        <span>{% trans "50,000+ Satisfied Clients" %}</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-globe text-bronze mr-3"></i>
+                        <span>{% trans "120+ Worldwide Destinations" %}</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-headset text-bronze mr-3"></i>
+                        <span>{% trans "24/7 Dedicated Support" %}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+[file content end]

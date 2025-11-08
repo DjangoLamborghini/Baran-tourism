@@ -1,0 +1,285 @@
+{% load static %}
+{% load i18n %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% trans "Baran Tourism | Luxury Travel Experiences" %}{% endblock %}</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="{% static 'images/logo.png' %}">
+    
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'charcoal': '#1a1a1a',
+                        'bronze': '#cd7f32',
+                        'bronze-light': '#e6b17e',
+                        'bronze-dark': '#8a5a2a',
+                        'gold': '#d4af37'
+                    },
+                    fontFamily: {
+                        'serif': ['Cinzel', 'serif'],
+                        'sans': ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="bg-charcoal text-white font-sans flex flex-col min-h-screen">
+
+    <!-- Navigation Bar -->
+    </head>
+<body class="bg-charcoal text-white font-sans flex flex-col min-h-screen">
+
+    <!-- Navigation Bar -->
+    <header class="fixed w-full bg-charcoal/90 backdrop-blur-sm z-50 border-b border-bronze/20">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="{% url 'home' %}" class="flex items-center">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-r from-bronze to-gold flex items-center justify-center">
+                    <span class="font-serif font-bold text-charcoal">BT</span>
+                </div>
+                <span class="ml-2 font-serif text-xl font-semibold">{% trans "Baran Tourism" %}</span>
+            </a>
+            
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex space-x-8 items-center">
+                <a href="{% url 'home' %}" class="hover:text-bronze transition-colors duration-300">{% trans "Home" %}</a>
+                <a href="{% url 'home' %}#destinations" class="hover:text-bronze transition-colors duration-300">{% trans "Destinations" %}</a>
+                <a href="{% url 'home' %}#offers" class="hover:text-bronze transition-colors duration-300">{% trans "Offers" %}</a>
+                <a href="{% url 'home' %}#tickets" class="hover:text-bronze transition-colors duration-300">{% trans "Tickets" %}</a>
+                <a href="{% url 'home' %}#services" class="hover:text-bronze transition-colors duration-300">{% trans "Services" %}</a>
+                <a href="{% url 'home' %}#visas" class="hover:text-bronze transition-colors duration-300">{% trans "Visas" %}</a>
+                <a href="{% url 'home' %}#hotels" class="hover:text-bronze transition-colors duration-300">{% trans "Hotels" %}</a>
+                <a href="{% url 'home' %}#buses" class="hover:text-bronze transition-colors duration-300">{% trans "Bus Tours" %}</a>
+                
+                <!-- Language Selector -->
+                <div class="flex space-x-2">
+                    <form action="{% url 'set_language' %}" method="post" class="flex space-x-2 items-center">
+                        {% csrf_token %}
+                        <input type="hidden" name="next" value="{{ request.path }}">
+
+                        <button type="submit" name="language" value="en"
+                            class="hover:text-bronze transition-colors duration-300 font-medium {% if LANGUAGE_CODE == 'en' %}text-bronze{% endif %}">
+                            EN
+                        </button>
+
+                        <span class="text-gray-500">|</span>
+
+                        <button type="submit" name="language" value="ckb"
+                            class="hover:text-bronze transition-colors duration-300 font-medium {% if LANGUAGE_CODE == 'ckb' %}text-bronze{% endif %}">
+                            KU
+                        </button>
+
+                        <span class="text-gray-500">|</span>
+
+                        <button type="submit" name="language" value="ar"
+                            class="hover:text-bronze transition-colors duration-300 font-medium {% if LANGUAGE_CODE == 'ar' %}text-bronze{% endif %}">
+                            AR
+                        </button>
+                    </form>
+                    </div>
+                
+                
+            </nav>
+            
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="md:hidden text-white">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+            
+            <!-- Mobile Menu -->
+            <nav id="mobile-menu" class="hidden md:hidden flex-col space-y-4 bg-charcoal/95 backdrop-blur-sm p-6 absolute top-16 left-0 w-full border-t border-bronze/20 z-40">
+                <a href="{% url 'home' %}" class="block hover:text-bronze py-2">{% trans "Home" %}</a>
+                <a href="{% url 'home' %}#destinations" class="block hover:text-bronze py-2">{% trans "Destinations" %}</a>
+                <a href="{% url 'home' %}#offers" class="block hover:text-bronze py-2">{% trans "Offers" %}</a>
+                <a href="{% url 'home' %}#tickets" class="block hover:text-bronze py-2">{% trans "Tickets" %}</a>
+                <a href="{% url 'home' %}#services" class="block hover:text-bronze py-2">{% trans "Services" %}</a>
+                <a href="{% url 'home' %}#visas" class="block hover:text-bronze py-2">{% trans "Visas" %}</a>
+                <a href="{% url 'home' %}#hotels" class="block hover:text-bronze py-2">{% trans "Hotels" %}</a>
+                <a href="{% url 'home' %}#buses" class="block hover:text-bronze py-2">{% trans "Bus Tours" %}</a>
+
+                 <!-- Language Selector -->
+                <div class="flex items-center justify-center space-x-3 pt-4 border-t border-bronze/20">
+                    <form action="{% url 'set_language' %}" method="post" class="flex space-x-3 items-center">
+                        {% csrf_token %}
+                        <input type="hidden" name="next" value="{{ request.path }}">
+                        
+                        <button type="submit" name="language" value="en"
+                            class="hover:text-bronze font-medium {% if LANGUAGE_CODE == 'en' %}text-bronze{% endif %}">
+                            EN
+                        </button>
+                        
+                        <span class="text-gray-500">|</span>
+                        
+                        <button type="submit" name="language" value="ckb"
+                            class="hover:text-bronze font-medium {% if LANGUAGE_CODE == 'ckb' %}text-bronze{% endif %}">
+                            KU
+                        </button>
+                        
+                        <span class="text-gray-500">|</span>
+                        
+                        <button type="submit" name="language" value="ar"
+                            class="hover:text-bronze font-medium {% if LANGUAGE_CODE == 'ar' %}text-bronze{% endif %}">
+                            AR
+                        </button>
+                    </form>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow pt-16">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-charcoal pt-16 pb-8 border-t border-bronze/20">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                <!-- Company Info -->
+                <div>
+                    <div class="flex items-center mb-6">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-r from-bronze to-gold flex items-center justify-center">
+                            <span class="font-serif font-bold text-charcoal">BT</span>
+                        </div>
+                        <span class="ml-2 font-serif text-xl font-semibold">{% trans "Baran Tourism" %}</span>
+                    </div>
+                    <p class="text-gray-400 mb-6">
+                        {% trans "Luxury travel experiences with personalized service, exclusive deals, and unforgettable destinations worldwide." %}
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="https://www.facebook.com/barantourismagency" class="w-10 h-10 rounded-full bg-black flex items-center justify-center hover:bg-bronze transition-colors duration-300">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="www.instagram.com/barantourism/" class="w-10 h-10 rounded-full bg-black flex items-center justify-center hover:bg-bronze transition-colors duration-300">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-black flex items-center justify-center hover:bg-bronze transition-colors duration-300">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-black flex items-center justify-center hover:bg-bronze transition-colors duration-300">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="font-serif text-xl font-semibold mb-6">{% trans "Quick Links" %}</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#destinations" class="text-gray-400 hover:text-bronze transition-colors duration-300">{% trans "Destinations" %}</a></li>
+                        <li><a href="#tickets" class="text-gray-400 hover:text-bronze transition-colors duration-300">{% trans "Tickets" %}</a></li>
+                        <li><a href="#offers" class="text-gray-400 hover:text-bronze transition-colors duration-300">{% trans "Special Offers" %}</a></li>
+                        <li><a href="#services" class="text-gray-400 hover:text-bronze transition-colors duration-300">{% trans "Our Services" %}</a></li>
+                        <li><a href="#visas" class="text-gray-400 hover:text-bronze transition-colors duration-300">{% trans "Visa Services" %}</a></li>
+                        <li><a href="#hotels" class="text-gray-400 hover:text-bronze transition-colors duration-300">{% trans "Hotels" %}</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contact Info -->
+                <div>
+                    <h3 class="font-serif text-xl font-semibold mb-6">{% trans "Contact Info" %}</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-bronze mt-1 mr-3"></i>
+                            <span class="text-gray-400">{% trans "42001 Amad Street, Duhok, Kurdistan" %}</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-phone text-bronze mt-1 mr-3"></i>
+                            <span class="text-gray-400"><p>+964 7502153848</p>
+                            <p>+964 7503333848</p>
+                            <p>+964 7730153848</p>
+                            </span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-envelope text-bronze mt-1 mr-3"></i>
+                            <span class="text-gray-400">baran.t.tourism@gmail.com</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-clock text-bronze mt-1 mr-3"></i>
+                            <span class="text-gray-400">{% trans "Mon - Sat: 10:00 AM - 12:00 PM" %}</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Newsletter -->
+                <div>
+                    <h3 class="font-serif text-xl font-semibold mb-6">{% trans "Newsletter" %}</h3>
+                    <p class="text-gray-400 mb-4">{% trans "Subscribe to receive exclusive travel deals and updates." %}</p>
+                    <form class="space-y-3">
+                        {% csrf_token %}
+                        <input type="email" placeholder="{% trans 'Your email address' %}" class="w-full bg-black border border-bronze/30 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-bronze">
+                        <button type="submit" class="w-full bg-bronze hover:bg-bronze-light text-charcoal font-medium py-3 rounded-lg transition-colors duration-300">
+                            {% trans "Subscribe" %}
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="pt-8 border-t border-bronze/20 text-center text-gray-500 text-sm">
+                <p>© {% now "Y" %} {% trans "Baran Tourism. All rights reserved." %} | <a href="#" class="hover:text-bronze transition-colors duration-300">{% trans "Privacy Policy" %}</a> | <a href="#" class="hover:text-bronze transition-colors duration-300">{% trans "Terms of Service" %}</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Simple script for testimonial carousel (placeholder functionality)
+        document.addEventListener('DOMContentLoaded', function() {
+            const testimonialDots = document.querySelectorAll('.testimonial-dots button');
+            
+            testimonialDots.forEach((dot, index) => {
+                dot.addEventListener('click', () => {
+                    // Remove active class from all dots
+                    testimonialDots.forEach(d => d.classList.replace('bg-bronze', 'bg-bronze/30'));
+                    // Add active class to clicked dot
+                    dot.classList.replace('bg-bronze/30', 'bg-bronze');
+                });
+            });
+        });
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuButton = document.querySelector('.md\\:hidden.text-white');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            if (menuButton && mobileMenu) {
+                menuButton.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+            }
+        });
+        </script>
+
+
+
+
+
+
+
+</body>
+</html>

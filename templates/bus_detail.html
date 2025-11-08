@@ -1,0 +1,88 @@
+[file name]: bus_detail.html
+[file content begin]
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{{ bus.title }} | {% trans "Baran Tourism" %}{% endblock %}
+
+{% block content %}
+<section class="py-20 min-h-screen bg-charcoal">
+    <div class="container mx-auto px-6 max-w-4xl">
+        <div class="bg-black rounded-xl overflow-hidden border border-bronze/20 shadow-2xl">
+            {% if bus.image %}
+            <div class="h-80 bg-cover bg-center" style="background-image: url('{{ bus.image.url }}')"></div>
+            {% else %}
+            <div class="h-80 bg-gradient-to-br from-bronze-dark to-bronze flex items-center justify-center">
+                <i class="fas fa-bus text-6xl text-charcoal"></i>
+            </div>
+            {% endif %}
+            
+            <div class="p-8">
+                <h1 class="font-serif text-3xl md:text-4xl font-bold mb-6">{{ bus.title }}</h1>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <div class="bg-charcoal rounded-lg p-4 border border-bronze/20">
+                        <div class="flex items-center mb-3">
+                            <i class="fas fa-map-marker-alt text-bronze mr-3"></i>
+                            <div>
+                                <p class="text-sm text-gray-400">{% trans "Destination" %}</p>
+                                <p class="font-medium">{{ bus.destination }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    {% if bus.departure_date or bus.departure_time %}
+                    <div class="bg-charcoal rounded-lg p-4 border border-bronze/20">
+                        <div class="flex items-center mb-3">
+                            <i class="fas fa-calendar-alt text-bronze mr-3"></i>
+                            <div>
+                                <p class="text-sm text-gray-400">{% trans "Departure" %}</p>
+                                <p class="font-medium">{{ bus.departure_date }} {{ bus.departure_time }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    {% if bus.return_date %}
+                    <div class="bg-charcoal rounded-lg p-4 border border-bronze/20">
+                        <div class="flex items-center mb-3">
+                            <i class="fas fa-undo-alt text-bronze mr-3"></i>
+                            <div>
+                                <p class="text-sm text-gray-400">{% trans "Return Date" %}</p>
+                                <p class="font-medium">{{ bus.return_date }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    {% if bus.cost %}
+                    <div class="bg-charcoal rounded-lg p-4 border border-bronze/20">
+                        <div class="flex items-center mb-3">
+                            <i class="fas fa-tag text-bronze mr-3"></i>
+                            <div>
+                                <p class="text-sm text-gray-400">{% trans "Cost" %}</p>
+                                <p class="font-medium text-bronze text-xl">${{ bus.cost }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 pt-6 border-t border-bronze/20">
+                    <a href="{% url 'bus_list' %}" class="bg-bronze/20 hover:bg-bronze text-bronze hover:text-charcoal px-6 py-3 rounded-lg font-medium transition-colors duration-300 flex items-center justify-center">
+                        <i class="fas fa-arrow-left mr-2"></i> {% trans "Back to Bus Tours" %}
+                    </a>
+                    
+                    <a href="https://wa.me/+9647502153848?text=Hello%2C%20I'm%20interested%20in%20the%20bus%20trip%20{{ bus.title|urlencode }}"
+                       target="_blank"
+                       class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-medium transition-colors duration-300 flex items-center justify-center flex-1">
+                        <i class="fab fa-whatsapp mr-2 text-lg"></i> {% trans "Book via WhatsApp" %}
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+[file content end]
